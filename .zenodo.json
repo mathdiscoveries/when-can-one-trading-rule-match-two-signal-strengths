@@ -99,6 +99,16 @@
       "identifier": "https://openalex.org/W7248471011",
       "relation": "references",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.3982/ECTA10535",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s007800050062",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."

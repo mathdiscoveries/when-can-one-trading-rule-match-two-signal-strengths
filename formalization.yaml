@@ -86,7 +86,7 @@ sources:
     location: "WIAS Preprint 514 (1999)"
     relationship: background
     author_endorsement: n/a
-    note: "Adaptive detection of a Gaussian vector of growing dimension. It is related to the direction in which the memory tends to infinity. Only the abstract was read."
+    note: "Equation (2.1) gives the same likelihood at unit mixing mass. Theorem 3.1 treats adaptation as the Gaussian dimension grows."
   - title: "Reaching goals by a deadline: digital options and continuous-time active portfolio management"
     authors: ["Sid Browne"]
     id: "https://doi.org/10.1239/aap/1029955147"
@@ -111,6 +111,38 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Asymptotic power of two given tests against Markov chains of a fixed order. Only the abstract was read."
+  - title: "Nearly optimal tests when a nuisance parameter is present under the null hypothesis"
+    authors: ["Graham Elliott", "Ulrich K. Müller", "Mark W. Watson"]
+    id: "https://doi.org/10.3982/ECTA10535"
+    type: paper
+    location: "Econometrica 83 (2015), 771–811"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lemma 1 bounds weighted average power by mixing null distributions."
+  - title: "Quantile hedging"
+    authors: ["Hans Föllmer", "Peter Leukert"]
+    id: "https://doi.org/10.1007/s007800050062"
+    type: paper
+    location: "Finance and Stochastics 3 (1999), 251–273"
+    relationship: background
+    author_endorsement: n/a
+    note: "The author manuscript reduces the expected success ratio problem to superhedging a fraction of a claim."
+  - title: "Quantile hedging in a semi-static market with model uncertainty"
+    authors: ["Erhan Bayraktar", "Gu Wang"]
+    id: "https://arxiv.org/abs/1408.4848"
+    type: paper
+    location: "arXiv:1408.4848"
+    relationship: background
+    author_endorsement: n/a
+    note: "Proposition 3.1 relates quantile hedging to a reduced claim under model uncertainty."
+  - title: "Minimax regret and monotone optimality in multiple testing"
+    authors: ["Lei Li", "Yuexiao Dong"]
+    id: "https://arxiv.org/abs/2611.03155"
+    type: paper
+    location: "arXiv:2611.03155"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 1 gives a positive minimax regret in a Gaussian multiple testing problem with population-specific benchmarks."
   - title: "Adaptive detection of a signal of growing dimension. I"
     authors: ["Yu. I. Ingster"]
     id: "https://openalex.org/W7248654848"
