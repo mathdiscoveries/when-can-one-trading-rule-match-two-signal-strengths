@@ -1,0 +1,723 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "1e32f59908b34774776b399b8a1bfb0f51d25247a58074060531887fbf3e356f",
+  "scope": {
+    "axiom_reports": 1069,
+    "specification_definitions": 40,
+    "compared_theorems": 8,
+    "supporting": 1061,
+    "note": "Verify.lean names 1,069 distinct declarations in axiom queries, including the eight compared theorems. The other 1,061 entries include definitions and sanity checks. The comparator separately checked 40 specification definitions. The query count describes the explicit list only."
+  },
+  "discipline": "stat-ml",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "Along **every** sequence n→∞, h→∞, with integers m≥1 unrestricted, if K\ncontains at least two points, then d_trade(K)→0 ⟺ d_rand(K)→0 ⟺ m→∞.",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.memory_threshold",
+      "lean_statement_sha256": "108d450eefed8487b0685df2b996be988b2cbe2c97eb5030dea2bb2246578dea",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.memory_threshold_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Both equivalences use the same arbitrary sequences with m ≥ 1 and n,h tending to infinity. Nontriviality allows any two distinct strengths in K."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For growing memory a single trading family using only m, n, α, R and the past\nattains, uniformly on every such compact set, the common optimal power β_j(u)=Φ(Φ⁻¹(α)+ρu)+o(1),\nj=trade, rand. In particular it applies whenever θ²√h→τ∈(0,∞). There is no condition on visits per\nword.",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power",
+      "lean_statement_sha256": "f023f6541ce09df176f2a309f0a25a45114647764b801cabc8005ee10a4c910d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "One admissible family precedes ν, the sequences, K and the noise parameters. Both optima and its own power have the same compact-uniform and moving-noise limits."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "ρ=μ/√v∈(0,1).",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.ratio_mem_Ioo",
+      "lean_statement_sha256": "cddf27ed749f457ed0d5a79769fd51c1ba1db8be426da6364d7db0a9405b98b5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.ratio_mem_Ioo_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The second moment is positive and the variance is strictly positive because two different positive ticks have positive mass."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "Each maximum has a unique optimizer up to null sets, which is\nindicator-valued. [Theorem context: Let `0 < ρ < 1`, `0 < α < 1` and `m ≥ 1`, and let `π` be a Borel probability on a compact set of positive strengths. The maximum `V(π)` is attained. The optimizer is unique up to null sets and takes only the values `0` and `1`, almost surely. Moreover `V(π)` is the infimum of `q α + E (L_π(Z₁) - q - ∫₀¹ g_t · dA_t)₊` over real `q` and square-integrable `g` that are predictable for the joint filtration of `B` and `A`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space.]",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+      "lean_statement_sha256": "c40575cfa73b20973327cf449da3b8f3da19b5f59bb75d3b1e04d4f0c687b418",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The first conjunct exhibits a feasible binary maximizer and compares every maximizer with it almost surely."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "V_m(π)=inf over q∈ℝ and g of {qα+E(L_π(Z₁)−q−∫₀¹g_t·dA_t)₊}. [Theorem context: Let `0 < ρ < 1`, `0 < α < 1` and `m ≥ 1`, and let `π` be a Borel probability on a compact set of positive strengths. The maximum `V(π)` is attained. The optimizer is unique up to null sets and takes only the values `0` and `1`, almost surely. Moreover `V(π)` is the infimum of `q α + E (L_π(Z₁) - q - ∫₀¹ g_t · dA_t)₊` over real `q` and square-integrable `g` that are predictable for the joint filtration of `B` and `A`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space.]",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+      "lean_statement_sha256": "c40575cfa73b20973327cf449da3b8f3da19b5f59bb75d3b1e04d4f0c687b418",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The second conjunct gives the greatest lower bound over all real q and all terminal A integrals with the joint past. The positive part is taken before integration."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For both classes, as n→∞ at this fixed m, the supremum over\nf∈A_j of ∫_K E_{P_u}f dπ(u) equals V_m(π)+o(1) uniformly over π. [Theorem context: Let `R` be a finite set of at least two magnitudes, all positive, let `0 < α < 1`, let `ν` be a full-support law on `R`, let `m ≥ 1` be fixed, and let `K` be a compact set of positive strengths. Let `s_n` be Borel maps that converge to the identity uniformly on `K`, for example `s_n(u) = u`. As `n → ∞`, the largest power averaged over the strengths `s_n(u)`, `u ∼ π`, converges to `V(π)`, for trading payoffs and for randomized decisions. The convergence is uniform over all Borel probabilities `π` on `K`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space.]",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power",
+      "lean_statement_sha256": "25d587dc96fc998ee3eaa1a1a89c9735af622049d3b9cd5f669eb0368795ba56",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "With identity strength maps the eventual horizon for each tolerance works for every supported probability and both classes simultaneously."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "\"d_j(K)⟶Δ_m(K):=max over π∈P(K) of [∫_K V_m(u)dπ(u)−V_m(π)]\", and\n\"For a singleton the limit loss is zero.\"",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_loss",
+      "lean_statement_sha256": "1d9788e6950059adf01ff50d8ba5660ce7bbaa0e474962d3eda04ae7286e03e8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_loss_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The maximum is attained. A nonempty subsingleton has zero loss and both classes converge to the same maximum with identity maps."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "**Every non-point-mass** π gives a strictly positive difference in brackets. In\nparticular even two specified distinct strengths incur strictly positive asymptotic loss.",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.mixture_gap_pos",
+      "lean_statement_sha256": "e7bc927ec8e7e576f33420e6956143de692c7e30c7fdc873b6cf3645b5d0a689",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.mixture_gap_pos_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Exclusion of every Dirac law suffices. The nontrivial-set clause of fixed_memory_loss gives the strict limiting loss for a specified pair."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "At fixed m the limiting worst-case loss is attained by a trading\nfamily given K, and the limiting average power for each fixed π by a trading family given π. Both can\nuse m, n, α, R and the past without knowing ν, with the same respective family working for every fixed\nfull-support ν.",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_attainment",
+      "lean_statement_sha256": "67ec4ce6d709a11a93edc14068faf54671ea692d405d322c145f07077335624d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_attainment_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Each family precedes every full-support ν. For the average family take the compact support of π as K so that no extra input is needed."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "All the fixed-memory limits and attainments also hold with P_u everywhere\nreplaced by P_{u_n(u)} for Borel strengths satisfying sup_{u∈K}|u_n(u)−u|→0 and lying in (0,√h). [Theorem context: Let `R` be a finite set of at least two magnitudes, all positive, let `0 < α < 1`, let `ν` be a full-support law on `R`, let `m ≥ 1` be fixed, and let `K` be a compact set of positive strengths. Let `s_n` be Borel maps that converge to the identity uniformly on `K`, for example `s_n(u) = u`. As `n → ∞`, the largest power averaged over the strengths `s_n(u)`, `u ∼ π`, converges to `V(π)`, for trading payoffs and for randomized decisions. The convergence is uniform over all Borel probabilities `π` on `K`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space.]",
+      "lean_theorem": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power",
+      "lean_statement_sha256": "25d587dc96fc998ee3eaa1a1a89c9735af622049d3b9cd5f669eb0368795ba56",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power_witness",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The pushforward handles averages. The image handles both losses in fixed_memory_loss. Both families in fixed_memory_attainment precede all Borel perturbations. Uniform convergence on positive compact K ensures eventual validity."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.Rec",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (record).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite product contains all initial sign strings and every sequence of observed magnitude and sign pairs."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.sgn",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (signs S).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two Boolean values encode exactly +1 and −1."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.sig",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (initial signs and scored signs).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tick t starts at position m+t. Values beyond the record are unused by valid words."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.word",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (Wₜ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The m indices run from t to t+m−1 in the concatenated stream. The current bit is excluded."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.tick",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (Xₜ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Positive magnitudes make the observed pair recoverable from its signed price increment."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.SamePast",
+      "discipline": "stat-ml",
+      "canonical_reference": "D. Williams, Probability with Martingales, Cambridge University Press, Chs. 9–10. Applied here in Experiment and decisions (observed filtration).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each atom fixes all initial signs and the complete pairs strictly before the tick."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.IsNull",
+      "discipline": "stat-ml",
+      "canonical_reference": "D. Williams, Probability with Martingales, Cambridge University Press, Chs. 9–10. Applied here in Experiment and decisions (null laws).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "On each past atom the weighted sum of increments vanishes. Initial mass is arbitrary and signs may be biased."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.alt",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (hidden table and noise).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One table is averaged over all assignments and reused across visits. Magnitudes have independent factors ν and the sign factor is (1+θHS)/2."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.capital",
+      "discipline": "stat-ml",
+      "canonical_reference": "D. Williams, Probability with Martingales, Cambridge University Press, Chs. 9–10. Applied here in Experiment and decisions (capital process C).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum through k includes just the first k predictable bets, starting at α."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.Adm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (trading rules).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Past atoms determine real stakes. Solvency is required on every record at every time through n."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.tradePayoff",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (terminal success).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Terminal wealth equal to one counts as success."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.tradePayoffs",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (trading class).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every admissible strategy is allowed. The proof’s approximation grids impose no condition on competitors."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.randPayoffs",
+      "discipline": "stat-ml",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, Ch. 3. Applied here in Experiment and decisions (level α randomized tests).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The whole unit box is constrained by every null expectation. The record itself generates the full terminal information."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.pairs",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (scale h).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression n(n−1)/(2·2^m) uses real arithmetic."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.signal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (strength u).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Inverting θ²√h uses the positive root. The claimed limits eventually have 0 < u < √h."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.power",
+      "discipline": "stat-ml",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, Ch. 3. Applied here in Experiment and decisions (alternative mean).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite sum is the rejection probability under the hidden-table mixture at valid strengths."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.optPower",
+      "discipline": "stat-ml",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, Ch. 3. Applied here in Experiment and decisions (βⱼ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum is taken separately at each strength over the indicated payoff class."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.worstLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (shortfall over K).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The benchmark is the pointwise randomized optimum for either class. One payoff is held fixed across K."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.minLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (dⱼ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum over a class is outside the supremum over strengths."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.avgPower",
+      "discipline": "stat-ml",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, Ch. 3. Applied here in Exact loss and optimal power at each fixed memory (average over π).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordinary mixture integral uses a carried probability, with pushforward for moved strengths."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.optAvgPower",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (optimal average).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The maximization follows integration so one payoff is used for the whole prior."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.FullLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "P. Billingsley, Probability and Measure, 3rd ed., Wiley, chapters on probability measures and integration. Applied here in Experiment and decisions (magnitude law ν).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Positive weights at every atom and total mass one are precisely full support on this finite set."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Experiment and decisions (ρ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The numerator is the first moment and the denominator is the square root of the second moment."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.Phi",
+      "discipline": "stat-ml",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, §3.3. Applied here in Theorem, growing memory (standard normal cdf).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The Gaussian has mean zero and variance one."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.PhiInv",
+      "discipline": "stat-ml",
+      "canonical_reference": "A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, Ch. 21. Applied here in Theorem, growing memory (normal quantile).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The lower quantile agrees with the unique inverse at interior probability α."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "P. Billingsley, Probability and Measure, 3rd ed., Wiley, chapters on probability measures and integration. Applied here in Exact loss and optimal power at each fixed memory (probabilities on K).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "A Borel probability on the line gives the complement of K zero mass. Atoms and smaller supports are allowed."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily",
+      "discipline": "stat-ml",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer, Ch. 2. Applied here in Exact loss and optimal power at each fixed memory (motions B and A).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The combined family has independent standard coordinates as processes. Only times through one enter. Independent continuation beyond one preserves their law on the interval."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable",
+      "discipline": "stat-ml",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer, Ch. 2. Applied here in Exact loss and optimal power at each fixed memory (joint filtration).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The join includes both blocks at all times through s. Brownian augmentation gives the same bounded coefficients up to null sets."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.elementaryIntegrals",
+      "discipline": "stat-ml",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer, Ch. 3, §3.2. Applied here in Exact loss and optimal power at each fixed memory (predictable integrands).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Finite spans use bounded joint-past coefficients and coordinate increments with s ≤ t ≤ 1. Overlaps can be refined on one grid."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral",
+      "discipline": "stat-ml",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer, Ch. 3, §3.2. Applied here in Exact loss and optimal power at each fixed memory (terminal stochastic integrals).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Mean-square closure with explicit L² membership gives the terminal range by predictable step density and the Itô isometry."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (feasible set at c).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The centered payoff integrates against B only, using both histories. Unit bounds hold almost surely."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.lik",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (Lᵤ).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of D hyperbolic cosines uses a² = u√(2/D) and exponential normalization exp(−Da²/2)."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.likMix",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (Lπ).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral uses the entire law π at each evidence vector."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.evidence",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (Z₁).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Each terminal coordinate combines B and A with weights ρ and √(1−ρ²)."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.weightedMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (objective).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The expectation is of the product of the payoff and the mixture weight at terminal evidence."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.brownianValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (Vₘ).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum runs over all feasible payoffs. The optimizer theorem proves attainment, including for Dirac laws."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.adaptationGap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (mixture shortfall).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral of the separate Dirac values precedes subtraction of the common mixture value."
+    },
+    {
+      "decl": "MartingalePowerUnknownTickSizesSynthesis.brownianLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Exact loss and optimal power at each fixed memory (Δₘ).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum is over every carried probability. The loss theorem supplies attainment on nonempty K."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff",
+      "kind": "nat_truncating_sub",
+      "justification": "The centered terminal payoff F − c is real, so negative gains are preserved."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral",
+      "kind": "junk_value_api",
+      "justification": "The Brownian hypotheses make each bounded past coefficient times an increment square integrable. Finite spans and F are in L², so the squared differences are integrable."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral",
+      "kind": "nat_truncating_sub",
+      "justification": "The approximation error F − I is a difference of real functions before squaring."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable",
+      "kind": "junk_value_api",
+      "justification": "The supremum is a join in the complete lattice of measurable spaces. Its generators are exactly the joint observations through s."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.PhiInv",
+      "kind": "junk_value_api",
+      "justification": "For 0 < α < 1 the continuous strictly increasing normal cdf has both tail limits. Phi_PhiInv identifies the infimum of the resulting nonempty lower-bounded ray."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.adaptationGap",
+      "kind": "junk_value_api",
+      "justification": "The Dirac value is continuous and integrable on the compact support by continuous_value and integrable_value."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.adaptationGap",
+      "kind": "nat_truncating_sub",
+      "justification": "Both the mean of the Dirac values and the mixture value are real. Their difference is signed."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.alt",
+      "kind": "division_operator",
+      "justification": "The initial, table and sign probabilities divide real quantities by the positive constant two."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.avgPower",
+      "kind": "junk_value_api",
+      "justification": "Continuous power on valid compact ranges is bounded for unit payoffs. Borel composition preserves measurability and avg_map gives the integral for the eventual moved range."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownianLoss",
+      "kind": "junk_value_api",
+      "justification": "Nonempty K admits Dirac laws. bddAbove_gap bounds the range and exists_max_gap supplies a maximizing law."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownianValue",
+      "kind": "junk_value_api",
+      "justification": "The constant α is feasible and value_spec gives a greatest element for each supported probability."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+      "kind": "junk_value_api",
+      "justification": "The likelihood mixture and A integral are in L². Adding a real constant and taking positive part gives an integrable variable on a probability space. The zero gain is available."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+      "kind": "nat_truncating_sub",
+      "justification": "The two subtractions in the dual residual are real. The maximum with zero supplies the intended positive part."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.elementaryIntegrals",
+      "kind": "nat_truncating_sub",
+      "justification": "The coordinate processes are real. The increment retains both signs."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.evidence",
+      "kind": "junk_value_api",
+      "justification": "The ratio belongs to (0,1) directly or by ratio_mem_Ioo. Thus the residual variance is strictly positive."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.evidence",
+      "kind": "nat_truncating_sub",
+      "justification": "The residual variance 1 − ρ² is computed in the reals."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power",
+      "kind": "nat_truncating_sub",
+      "justification": "The two absolute errors compare real optimal powers and real Brownian values."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power",
+      "kind": "junk_value_api",
+      "justification": "The pair count is nonnegative even at horizons zero and one. Divergence ensures positive square roots eventually in the moving-noise limit."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.lik",
+      "kind": "division_operator",
+      "justification": "The dimension 2^m is positive, and both divisions by D and by two are real divisions with nonzero denominators."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.lik",
+      "kind": "junk_value_api",
+      "justification": "The dimension is positive and strengths are positive almost everywhere under each carried law. Both nested square roots have positive inputs."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.likMix",
+      "kind": "junk_value_api",
+      "justification": "For each evidence vector the weight is continuous in strength and bounded on compact support, as used in integrable_lik."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.minLoss",
+      "kind": "junk_value_api",
+      "justification": "Zero stakes and the zero test give nonempty classes. trade_sub_rand and worst_nonneg give a lower bound on the valid tail."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.optAvgPower",
+      "kind": "junk_value_api",
+      "justification": "Both classes are nonempty. On late horizons the average of any unit payoff is in [0,1] under the supported pushforward law."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.optPower",
+      "kind": "junk_value_api",
+      "justification": "The classes contain the zero payoff for α < 1. Valid alternative probabilities bound all unit payoffs by one, as used in opt_unit."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.pairs",
+      "kind": "division_operator",
+      "justification": "The denominator 2·2^m is a positive real for every natural m."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.pairs",
+      "kind": "nat_truncating_sub",
+      "justification": "The cast of n precedes subtraction. At n = 0 multiplication by n gives zero."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+      "kind": "division_operator",
+      "justification": "Full support on positive ticks gives a strictly positive second moment by sec_pos, hence a nonzero divisor."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+      "kind": "junk_value_api",
+      "justification": "The radicand is a strictly positive finite sum of weighted squares by sec_pos."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.sig",
+      "kind": "nat_truncating_sub",
+      "justification": "The branch for k − m is entered only when k ≥ m. An in-range word ends before m+t, so it cannot read padding."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.signal",
+      "kind": "division_operator",
+      "justification": "The denominator √h is positive eventually by the sequence hypothesis or pairs_top. Limits ignore the finitely many early horizons."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.signal",
+      "kind": "junk_value_api",
+      "justification": "The pair count is nonnegative. On the relevant tail compact positivity and uniform convergence give 0 < u < √h also for moved strengths, hence 0 < θ < 1."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.weightedMean",
+      "kind": "junk_value_api",
+      "justification": "The feasible payoff and the mixture weight are in L² by IsBrownianPayoff.memLp and memLp_likMix, giving an integrable product."
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.worstLoss",
+      "kind": "junk_value_api",
+      "justification": "K and its images are nonempty in every loss limit. On the valid tail loss_unit bounds the shortfalls, so no compactness of a moved image is needed."
+    }
+  ]
+}

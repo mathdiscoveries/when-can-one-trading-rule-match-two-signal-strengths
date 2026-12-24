@@ -1,0 +1,220 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "eda4157d565ea73826bc7f13d86011750c34d0d75b79f8ea578812d5ca5cffda",
+    "lake-manifest.json": "c650cea351ff4ed9e9c6abdecc8a5a263ffe5a92b529d65685a94564466d3ca9",
+    "lakefile.toml": "ea1f10db5781404ea1ed1acb02c7d1924b0f0d93a9da7886886c87a18bf3d164",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "a242eb4730817b6a5a0333cdf2de5eaf5462832f24b9e61df8a784cfa7eae187",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.PhiInv",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.adaptationGap",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.alt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.avgPower",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownianLoss",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownianValue",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.evidence",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.lik",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.lik",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.likMix",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.minLoss",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.optAvgPower",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.optPower",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.pairs",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.sig",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.signal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.signal",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.weightedMean",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "MartingalePowerUnknownTickSizesSynthesis.worstLoss",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality": "∃ (ρ : ℝ) (_ : 0 < ρ ∧ ρ < 1) (α : ℝ) (_ : 0 < α ∧ α < 1) (m : ℕ) (_ : 1 ≤ m) (K : Set ℝ) (_ : IsCompact K) (_ : ∀ u ∈ K, 0 < u) (π : MeasureTheory.Measure ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π) (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (B : Fin (2 ^ m) → NNReal → Ω → ℝ) (A : Fin (2 ^ m) → NNReal → Ω → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P), True",
+      "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_attainment": "∃ (R : Finset ℝ) (_ : ∀ r ∈ R, 0 < r) (_ : 2 ≤ R.card) (α : ℝ) (_ : 0 < α ∧ α < 1) (K : Set ℝ) (_ : IsCompact K) (_ : ∀ u ∈ K, 0 < u) (_ : K.Nonempty) (m : ℕ) (_ : 1 ≤ m), True",
+      "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power": "∃ (R : Finset ℝ) (_ : ∀ r ∈ R, 0 < r) (_ : 2 ≤ R.card) (α : ℝ) (_ : 0 < α ∧ α < 1) (ν : ↥R → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.FullLaw ν) (K : Set ℝ) (_ : IsCompact K) (_ : ∀ u ∈ K, 0 < u) (m : ℕ) (_ : 1 ≤ m) (s : ℕ → ℝ → ℝ) (_ : ∀ (n : ℕ), Measurable (s n)) (_ : TendstoUniformlyOn s id Filter.atTop K) (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (B : Fin (2 ^ m) → NNReal → Ω → ℝ) (A : Fin (2 ^ m) → NNReal → Ω → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P) (ε : ℝ) (_ : ε > 0), True",
+      "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_loss": "∃ (R : Finset ℝ) (_ : ∀ r ∈ R, 0 < r) (_ : 2 ≤ R.card) (α : ℝ) (_ : 0 < α ∧ α < 1) (ν : ↥R → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.FullLaw ν) (K : Set ℝ) (_ : IsCompact K) (_ : ∀ u ∈ K, 0 < u) (_ : K.Nonempty) (m : ℕ) (_ : 1 ≤ m) (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (B : Fin (2 ^ m) → NNReal → Ω → ℝ) (A : Fin (2 ^ m) → NNReal → Ω → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P), True",
+      "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power": "∃ (R : Finset ℝ) (_ : ∀ r ∈ R, 0 < r) (_ : 2 ≤ R.card) (α : ℝ) (_ : 0 < α ∧ α < 1), True",
+      "MartingalePowerUnknownTickSizesSynthesis.memory_threshold": "∃ (R : Finset ℝ) (_ : ∀ r ∈ R, 0 < r) (_ : 2 ≤ R.card) (α : ℝ) (_ : 0 < α ∧ α < 1) (ν : ↥R → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.FullLaw ν) (K : Set ℝ) (_ : IsCompact K) (_ : ∀ u ∈ K, 0 < u) (_ : K.Nontrivial), True",
+      "MartingalePowerUnknownTickSizesSynthesis.mixture_gap_pos": "∃ (ρ : ℝ) (_ : 0 < ρ ∧ ρ < 1) (α : ℝ) (_ : 0 < α ∧ α < 1) (m : ℕ) (_ : 1 ≤ m) (K : Set ℝ) (_ : IsCompact K) (_ : ∀ u ∈ K, 0 < u) (π : MeasureTheory.Measure ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π) (_ : ∀ (u : ℝ), π ≠ MeasureTheory.Measure.dirac u) (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (B : Fin (2 ^ m) → NNReal → Ω → ℝ) (A : Fin (2 ^ m) → NNReal → Ω → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P), True",
+      "MartingalePowerUnknownTickSizesSynthesis.ratio_mem_Ioo": "∃ (R : Finset ℝ) (_ : ∀ r ∈ R, 0 < r) (_ : 2 ≤ R.card) (ν : ↥R → ℝ) (_ : MartingalePowerUnknownTickSizesSynthesis.FullLaw ν), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality": "c40575cfa73b20973327cf449da3b8f3da19b5f59bb75d3b1e04d4f0c687b418",
+      "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_attainment": "67ec4ce6d709a11a93edc14068faf54671ea692d405d322c145f07077335624d",
+      "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power": "25d587dc96fc998ee3eaa1a1a89c9735af622049d3b9cd5f669eb0368795ba56",
+      "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_loss": "1d9788e6950059adf01ff50d8ba5660ce7bbaa0e474962d3eda04ae7286e03e8",
+      "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power": "f023f6541ce09df176f2a309f0a25a45114647764b801cabc8005ee10a4c910d",
+      "MartingalePowerUnknownTickSizesSynthesis.memory_threshold": "108d450eefed8487b0685df2b996be988b2cbe2c97eb5030dea2bb2246578dea",
+      "MartingalePowerUnknownTickSizesSynthesis.mixture_gap_pos": "e7bc927ec8e7e576f33420e6956143de692c7e30c7fdc873b6cf3645b5d0a689",
+      "MartingalePowerUnknownTickSizesSynthesis.ratio_mem_Ioo": "cddf27ed749f457ed0d5a79769fd51c1ba1db8be426da6364d7db0a9405b98b5"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "MartingalePowerUnknownTickSizesSynthesis"
+}

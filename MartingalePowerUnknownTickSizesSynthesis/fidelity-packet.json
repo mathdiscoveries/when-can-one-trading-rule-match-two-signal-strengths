@@ -1,0 +1,525 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.Adm",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → ℝ → (Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → Prop",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (y : Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  (∀ (t : Fin n) (ω ω' : MartingalePowerUnknownTickSizesSynthesis.Rec R m n),\n      MartingalePowerUnknownTickSizesSynthesis.SamePast (↑t) ω ω' → y t ω = y t ω') ∧\n    ∀ k ≤ n,\n      ∀ (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n),\n        0 ≤ MartingalePowerUnknownTickSizesSynthesis.capital α y k ω",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (y : Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  (∀ (t : Fin n) (ω ω' : MartingalePowerUnknownTickSizesSynthesis.Rec R m n),\n      MartingalePowerUnknownTickSizesSynthesis.SamePast (↑t : ℕ) ω ω' → y t ω = y t ω') ∧\n    ∀ k ≤ n,\n      ∀ (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n),\n        0 ≤ MartingalePowerUnknownTickSizesSynthesis.capital α y k ω"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.FullLaw",
+      "type": "{R : Finset ℝ} → (↥R → ℝ) → Prop",
+      "value": "fun {R : Finset ℝ} (ν : ↥R → ℝ) => (∀ (r : ↥R), 0 < ν r) ∧ ∑ r : ↥R, ν r = 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "measurable",
+              "type": "∀ (i : ι) (t : NNReal), Measurable (W i t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "brownian",
+              "type": "∀ (i : ι), ProbabilityTheory.IsBrownianReal (W i) P"
+            },
+            {
+              "binder": "explicit",
+              "name": "independent",
+              "type": "ProbabilityTheory.iIndepFun (fun (i : ι) (ω : Ω) (t : NNReal) => W i t ω) P"
+            }
+          ],
+          "name": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily.mk",
+          "type": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] {ι : Type v} {W : ι → NNReal → Ω → ℝ} {P : MeasureTheory.Measure Ω},\n  (∀ (i : ι) (t : NNReal), Measurable (W i t)) →\n    (∀ (i : ι), ProbabilityTheory.IsBrownianReal (W i) P) →\n      ProbabilityTheory.iIndepFun (fun (i : ι) (ω : Ω) (t : NNReal) => W i t ω) P →\n        MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily W P"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "measurable",
+          "projection": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily.measurable",
+          "type": "∀ (i : ι) (t : NNReal), Measurable (W i t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "brownian",
+          "projection": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily.brownian",
+          "type": "∀ (i : ι), ProbabilityTheory.IsBrownianReal (W i) P"
+        },
+        {
+          "binder": "explicit",
+          "name": "independent",
+          "projection": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily.independent",
+          "type": "ProbabilityTheory.iIndepFun (fun (i : ι) (ω : Ω) (t : NNReal) => W i t ω) P"
+        }
+      ],
+      "kind": "structure",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → {ι : Type v} → (ι → NNReal → Ω → ℝ) → MeasureTheory.Measure Ω → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {D : ℕ} → MeasureTheory.Measure Ω → (Fin D → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → ℝ → (Ω → ℝ) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {D : ℕ} (P : MeasureTheory.Measure Ω) (B A : Fin D → NNReal → Ω → ℝ) (c : ℝ)\n    (F : Ω → ℝ) =>\n  (∀ᵐ (ω : Ω) ∂P, 0 ≤ F ω ∧ F ω ≤ 1) ∧\n    MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral P (Sum.elim B A) B fun (ω : Ω) => F ω - c"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {ι : Type v} → {D : ℕ} → MeasureTheory.Measure Ω → (ι → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → (Ω → ℝ) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {ι : Type v} {D : ℕ} (P : MeasureTheory.Measure Ω) (W : ι → NNReal → Ω → ℝ)\n    (M : Fin D → NNReal → Ω → ℝ) (F : Ω → ℝ) =>\n  MeasureTheory.MemLp F 2 P ∧\n    ∀ ε > 0, ∃ I ∈ MartingalePowerUnknownTickSizesSynthesis.elementaryIntegrals W M, ∫ (ω : Ω), (F ω - I ω) ^ 2 ∂P < ε"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.IsNull",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → Prop",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (Q : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  (∀ (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n), 0 ≤ Q ω) ∧\n    ∑ ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n, Q ω = 1 ∧\n      ∀ (t : Fin n) (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n),\n        (∑ ω' : MartingalePowerUnknownTickSizesSynthesis.Rec R m n,\n            if MartingalePowerUnknownTickSizesSynthesis.SamePast (↑t) ω ω' then\n              Q ω' * MartingalePowerUnknownTickSizesSynthesis.tick ω' t\n            else 0) =\n          0",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (Q : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  (∀ (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n), 0 ≤ Q ω) ∧\n    ∑ ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n, Q ω = 1 ∧\n      ∀ (t : Fin n) (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n),\n        (∑ ω' : MartingalePowerUnknownTickSizesSynthesis.Rec R m n,\n            if MartingalePowerUnknownTickSizesSynthesis.SamePast (↑t : ℕ) ω ω' then\n              Q ω' * MartingalePowerUnknownTickSizesSynthesis.tick ω' t\n            else 0) =\n          0"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable",
+      "type": "{Ω : Type u} → {ι : Type v} → (ι → NNReal → Ω → ℝ) → NNReal → (Ω → ℝ) → Prop",
+      "value": "fun {Ω : Type u} {ι : Type v} (W : ι → NNReal → Ω → ℝ) (s : NNReal) (G : Ω → ℝ) => Measurable G"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw",
+      "type": "Set ℝ → MeasureTheory.Measure ℝ → Prop",
+      "value": "fun (K : Set ℝ) (π : MeasureTheory.Measure ℝ) => MeasureTheory.IsProbabilityMeasure π ∧ π Kᶜ = 0",
+      "value_typed": "fun (K : Set ℝ) (π : MeasureTheory.Measure ℝ) => MeasureTheory.IsProbabilityMeasure π ∧ (π : Set ℝ → ENNReal) Kᶜ = 0"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.Phi",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => ↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1)) x",
+      "value_typed": "fun (x : ℝ) => (↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1)) : ℝ → ℝ) x"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.PhiInv",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) => sInf {x : ℝ | p ≤ MartingalePowerUnknownTickSizesSynthesis.Phi x}"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.Rec",
+      "type": "Finset ℝ → ℕ → ℕ → Type",
+      "value": "fun (R : Finset ℝ) (m n : ℕ) => (Fin m → Bool) × (Fin n → ↥R × Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.SamePast",
+      "type": "{R : Finset ℝ} →\n  {m n : ℕ} →\n    ℕ → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → Prop",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (t : ℕ) (ω ω' : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) =>\n  ω.1 = ω'.1 ∧ ∀ (s : Fin n), ↑s < t → ω.2 s = ω'.2 s",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (t : ℕ) (ω ω' : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) =>\n  ω.1 = ω'.1 ∧ ∀ (s : Fin n), (↑s : ℕ) < t → ω.2 s = ω'.2 s"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.adaptationGap",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {D : ℕ} →\n      MeasureTheory.Measure Ω →\n        (Fin D → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → ℝ → ℝ → MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {D : ℕ} (P : MeasureTheory.Measure Ω) (B A : Fin D → NNReal → Ω → ℝ) (ρ α : ℝ)\n    (π : MeasureTheory.Measure ℝ) =>\n  ∫ (u : ℝ), MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A ρ α (MeasureTheory.Measure.dirac u) ∂π -\n    MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A ρ α π"
+    },
+    {
+      "equations": [
+        {
+          "name": "MartingalePowerUnknownTickSizesSynthesis.alt.eq_1",
+          "statement": "∀ {R : Finset ℝ} {m n : ℕ} (θ : ℝ) (ν : ↥R → ℝ) (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n), MartingalePowerUnknownTickSizesSynthesis.alt θ ν ω = ∑ H : (Fin m → Bool) → Bool, (1 / 2) ^ m * (1 / 2) ^ 2 ^ m * ∏ t : Fin n, ν (ω.2 t).1 * ((1 + θ * MartingalePowerUnknownTickSizesSynthesis.sgn (H (MartingalePowerUnknownTickSizesSynthesis.word ω t)) * MartingalePowerUnknownTickSizesSynthesis.sgn (ω.2 t).2) / 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.alt",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → ℝ → (↥R → ℝ) → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (θ : ℝ) (ν : ↥R → ℝ) (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) =>\n  ∑ H : (Fin m → Bool) → Bool,\n    (1 / 2) ^ m * (1 / 2) ^ 2 ^ m *\n      ∏ t : Fin n,\n        ν (ω.2 t).1 *\n          ((1 +\n              θ * MartingalePowerUnknownTickSizesSynthesis.sgn (H (MartingalePowerUnknownTickSizesSynthesis.word ω t)) *\n                MartingalePowerUnknownTickSizesSynthesis.sgn (ω.2 t).2) /\n            2)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.avgPower",
+      "type": "{R : Finset ℝ} →\n  {m n : ℕ} → (↥R → ℝ) → MeasureTheory.Measure ℝ → (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (ν : ↥R → ℝ) (π : MeasureTheory.Measure ℝ)\n    (f : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  ∫ (u : ℝ),\n    MartingalePowerUnknownTickSizesSynthesis.power (MartingalePowerUnknownTickSizesSynthesis.signal m n u) ν f ∂π"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.brownianLoss",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {D : ℕ} → MeasureTheory.Measure Ω → (Fin D → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → ℝ → ℝ → Set ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {D : ℕ} (P : MeasureTheory.Measure Ω) (B A : Fin D → NNReal → Ω → ℝ) (ρ α : ℝ)\n    (K : Set ℝ) =>\n  sSup\n    (MartingalePowerUnknownTickSizesSynthesis.adaptationGap P B A ρ α ''\n      {π : MeasureTheory.Measure ℝ | MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π})"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.brownianValue",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {D : ℕ} →\n      MeasureTheory.Measure Ω →\n        (Fin D → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → ℝ → ℝ → MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {D : ℕ} (P : MeasureTheory.Measure Ω) (B A : Fin D → NNReal → Ω → ℝ) (ρ α : ℝ)\n    (π : MeasureTheory.Measure ℝ) =>\n  sSup\n    (MartingalePowerUnknownTickSizesSynthesis.weightedMean P B A ρ π ''\n      {F : Ω → ℝ | MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff P B A α F})"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.capital",
+      "type": "{R : Finset ℝ} →\n  {m n : ℕ} →\n    ℝ →\n      (Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) →\n        ℕ → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (y : Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) (k : ℕ)\n    (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) =>\n  α + ∑ t : Fin n, if ↑t < k then y t ω * MartingalePowerUnknownTickSizesSynthesis.tick ω t else 0",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (y : Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) (k : ℕ)\n    (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) =>\n  α + ∑ t : Fin n, if (↑t : ℕ) < k then y t ω * MartingalePowerUnknownTickSizesSynthesis.tick ω t else 0"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.elementaryIntegrals",
+      "type": "{Ω : Type u} → {ι : Type v} → {D : ℕ} → (ι → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → Submodule ℝ (Ω → ℝ)",
+      "value": "fun {Ω : Type u} {ι : Type v} {D : ℕ} (W : ι → NNReal → Ω → ℝ) (M : Fin D → NNReal → Ω → ℝ) =>\n  Submodule.span ℝ\n    {I : Ω → ℝ |\n      ∃ (i : Fin D) (s : NNReal) (t : NNReal) (G : Ω → ℝ),\n        s ≤ t ∧\n          t ≤ 1 ∧\n            MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable W s G ∧\n              (∃ (C : ℝ), ∀ (ω : Ω), |G ω| ≤ C) ∧ I = fun (ω : Ω) => G ω * (M i t ω - M i s ω)}"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.evidence",
+      "type": "{Ω : Type u} → {D : ℕ} → (Fin D → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → ℝ → Ω → Fin D → ℝ",
+      "value": "fun {Ω : Type u} {D : ℕ} (B A : Fin D → NNReal → Ω → ℝ) (ρ : ℝ) (ω : Ω) (i : Fin D) =>\n  ρ * B i 1 ω + √(1 - ρ ^ 2) * A i 1 ω"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.lik",
+      "type": "{D : ℕ} → ℝ → (Fin D → ℝ) → ℝ",
+      "value": "fun {D : ℕ} (u : ℝ) (z : Fin D → ℝ) =>\n  Real.exp (-↑D * √(u * √(2 / ↑D)) ^ 2 / 2) * ∏ i : Fin D, Real.cosh (√(u * √(2 / ↑D)) * z i)",
+      "value_typed": "fun {D : ℕ} (u : ℝ) (z : Fin D → ℝ) =>\n  Real.exp (-(↑D : ℝ) * √(u * √(2 / (↑D : ℝ))) ^ 2 / 2) * ∏ i : Fin D, Real.cosh (√(u * √(2 / (↑D : ℝ))) * z i)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.likMix",
+      "type": "{D : ℕ} → MeasureTheory.Measure ℝ → (Fin D → ℝ) → ℝ",
+      "value": "fun {D : ℕ} (π : MeasureTheory.Measure ℝ) (z : Fin D → ℝ) =>\n  ∫ (u : ℝ), MartingalePowerUnknownTickSizesSynthesis.lik u z ∂π"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.minLoss",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → ℝ → (↥R → ℝ) → Set ℝ → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (𝒜 : Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ)) (α : ℝ) (ν : ↥R → ℝ)\n    (K : Set ℝ) =>\n  sInf (MartingalePowerUnknownTickSizesSynthesis.worstLoss α ν K '' 𝒜)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.optAvgPower",
+      "type": "{R : Finset ℝ} →\n  {m n : ℕ} → Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → (↥R → ℝ) → MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (𝒜 : Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ)) (ν : ↥R → ℝ)\n    (π : MeasureTheory.Measure ℝ) =>\n  sSup (MartingalePowerUnknownTickSizesSynthesis.avgPower ν π '' 𝒜)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.optPower",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → ℝ → (↥R → ℝ) → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (𝒜 : Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ)) (θ : ℝ) (ν : ↥R → ℝ) =>\n  sSup (MartingalePowerUnknownTickSizesSynthesis.power θ ν '' 𝒜)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.pairs",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (m n : ℕ) => ↑n * (↑n - 1) / (2 * 2 ^ m)",
+      "value_typed": "fun (m n : ℕ) => (↑n : ℝ) * ((↑n : ℝ) - 1) / (2 * 2 ^ m)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.power",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → ℝ → (↥R → ℝ) → (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (θ : ℝ) (ν : ↥R → ℝ) (f : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  ∑ ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n, MartingalePowerUnknownTickSizesSynthesis.alt θ ν ω * f ω"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.randPayoffs",
+      "type": "(R : Finset ℝ) → (m n : ℕ) → ℝ → Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ)",
+      "value": "fun (R : Finset ℝ) (m n : ℕ) (α : ℝ) =>\n  {f : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ |\n    (∀ (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n), 0 ≤ f ω ∧ f ω ≤ 1) ∧\n      ∀ (Q : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ),\n        MartingalePowerUnknownTickSizesSynthesis.IsNull Q →\n          ∑ ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n, Q ω * f ω ≤ α}"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+      "type": "{R : Finset ℝ} → (↥R → ℝ) → ℝ",
+      "value": "fun {R : Finset ℝ} (ν : ↥R → ℝ) => (∑ r : ↥R, ν r * ↑r) / √(∑ r : ↥R, ν r * ↑r ^ 2)",
+      "value_typed": "fun {R : Finset ℝ} (ν : ↥R → ℝ) => (∑ r : ↥R, ν r * (↑r : ℝ)) / √(∑ r : ↥R, ν r * (↑r : ℝ) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.sgn",
+      "type": "Bool → ℝ",
+      "value": "fun (b : Bool) => if b = true then 1 else -1"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.sig",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℕ → Bool",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) (k : ℕ) =>\n  if h : k < m then ω.1 ⟨k, h⟩ else if h' : k - m < n then (ω.2 ⟨k - m, h'⟩).2 else true"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.signal",
+      "type": "ℕ → ℕ → ℝ → ℝ",
+      "value": "fun (m n : ℕ) (u : ℝ) => √(u / √(MartingalePowerUnknownTickSizesSynthesis.pairs m n))"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.tick",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → Fin n → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) (t : Fin n) =>\n  ↑(ω.2 t).1 * MartingalePowerUnknownTickSizesSynthesis.sgn (ω.2 t).2",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) (t : Fin n) =>\n  (↑(ω.2 t).1 : ℝ) * MartingalePowerUnknownTickSizesSynthesis.sgn (ω.2 t).2"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.tradePayoff",
+      "type": "{R : Finset ℝ} →\n  {m n : ℕ} →\n    ℝ →\n      (Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) →\n        MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (y : Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ)\n    (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) =>\n  if 1 ≤ MartingalePowerUnknownTickSizesSynthesis.capital α y n ω then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.tradePayoffs",
+      "type": "(R : Finset ℝ) → (m n : ℕ) → ℝ → Set (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ)",
+      "value": "fun (R : Finset ℝ) (m n : ℕ) (α : ℝ) =>\n  {f : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ |\n    ∃ (y : Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ),\n      MartingalePowerUnknownTickSizesSynthesis.Adm α y ∧ f = MartingalePowerUnknownTickSizesSynthesis.tradePayoff α y}"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.weightedMean",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {D : ℕ} →\n      MeasureTheory.Measure Ω →\n        (Fin D → NNReal → Ω → ℝ) → (Fin D → NNReal → Ω → ℝ) → ℝ → MeasureTheory.Measure ℝ → (Ω → ℝ) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {D : ℕ} (P : MeasureTheory.Measure Ω) (B A : Fin D → NNReal → Ω → ℝ) (ρ : ℝ)\n    (π : MeasureTheory.Measure ℝ) (F : Ω → ℝ) =>\n  ∫ (ω : Ω),\n    F ω *\n      MartingalePowerUnknownTickSizesSynthesis.likMix π (MartingalePowerUnknownTickSizesSynthesis.evidence B A ρ ω) ∂P"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.word",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → Fin n → Fin m → Bool",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) (t : Fin n) (j : Fin m) =>\n  MartingalePowerUnknownTickSizesSynthesis.sig ω (↑t + ↑j)",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (ω : MartingalePowerUnknownTickSizesSynthesis.Rec R m n) (t : Fin n) (j : Fin m) =>\n  MartingalePowerUnknownTickSizesSynthesis.sig ω ((↑t : ℕ) + (↑j : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "MartingalePowerUnknownTickSizesSynthesis.worstLoss",
+      "type": "{R : Finset ℝ} → {m n : ℕ} → ℝ → (↥R → ℝ) → Set ℝ → (MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) → ℝ",
+      "value": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (ν : ↥R → ℝ) (K : Set ℝ)\n    (f : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  ⨆ (u : ↑K),\n    MartingalePowerUnknownTickSizesSynthesis.optPower (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R m n α)\n        (MartingalePowerUnknownTickSizesSynthesis.signal m n ↑u) ν -\n      MartingalePowerUnknownTickSizesSynthesis.power (MartingalePowerUnknownTickSizesSynthesis.signal m n ↑u) ν f",
+      "value_typed": "fun {R : Finset ℝ} {m n : ℕ} (α : ℝ) (ν : ↥R → ℝ) (K : Set ℝ)\n    (f : MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ) =>\n  ⨆ (u : (↑K : Type)),\n    MartingalePowerUnknownTickSizesSynthesis.optPower (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R m n α)\n        (MartingalePowerUnknownTickSizesSynthesis.signal m n (↑u : ℝ)) ν -\n      MartingalePowerUnknownTickSizesSynthesis.power (MartingalePowerUnknownTickSizesSynthesis.signal m n (↑u : ℝ)) ν f"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.PhiInv",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.adaptationGap",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.alt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.avgPower",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownianLoss",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownianValue",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.evidence",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.lik",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.lik",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.likMix",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.minLoss",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.optAvgPower",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.optPower",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.pairs",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.ratio",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.sig",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.signal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.signal",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.weightedMean",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MartingalePowerUnknownTickSizesSynthesis.worstLoss",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+      "statement": "∀ (ρ : ℝ), 0 < ρ ∧ ρ < 1 → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∀ (m : ℕ), 1 ≤ m → ∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → ∀ (π : MeasureTheory.Measure ℝ), MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → (∃ (F : Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff P B A α F ∧ MartingalePowerUnknownTickSizesSynthesis.weightedMean P B A ρ π F = MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A ρ α π ∧ (∀ᵐ (ω : Ω) ∂P, F ω = 0 ∨ F ω = 1) ∧ ∀ (F' : Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff P B A α F' → MartingalePowerUnknownTickSizesSynthesis.weightedMean P B A ρ π F' = MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A ρ α π → F' =ᵐ[P] F) ∧ IsGLB {x : ℝ | ∃ (q : ℝ) (G : Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsItoIntegral P (Sum.elim B A) A G ∧ x = q * α + ∫ (ω : Ω), max (MartingalePowerUnknownTickSizesSynthesis.likMix π (MartingalePowerUnknownTickSizesSynthesis.evidence B A ρ ω) - q - G ω) 0 ∂P} (MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A ρ α π)",
+      "statement_sha256": "c40575cfa73b20973327cf449da3b8f3da19b5f59bb75d3b1e04d4f0c687b418"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_attainment",
+      "statement": "∀ (R : Finset ℝ), (∀ r ∈ R, 0 < r) → 2 ≤ R.card → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → K.Nonempty → ∀ (m : ℕ), 1 ≤ m → (∃ (y : (n : ℕ) → Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ), (∀ (n : ℕ), MartingalePowerUnknownTickSizesSynthesis.Adm α (y n)) ∧ ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → ∀ (s : ℕ → ℝ → ℝ), (∀ (n : ℕ), Measurable (s n)) → TendstoUniformlyOn s id Filter.atTop K → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → Filter.Tendsto (fun (n : ℕ) => MartingalePowerUnknownTickSizesSynthesis.worstLoss α ν (s n '' K) (MartingalePowerUnknownTickSizesSynthesis.tradePayoff α (y n))) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K))) ∧ ∀ (π : MeasureTheory.Measure ℝ), MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π → ∃ (y : (n : ℕ) → Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ), (∀ (n : ℕ), MartingalePowerUnknownTickSizesSynthesis.Adm α (y n)) ∧ ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → ∀ (s : ℕ → ℝ → ℝ), (∀ (n : ℕ), Measurable (s n)) → TendstoUniformlyOn s id Filter.atTop K → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → Filter.Tendsto (fun (n : ℕ) => MartingalePowerUnknownTickSizesSynthesis.avgPower ν (MeasureTheory.Measure.map (s n) π) (MartingalePowerUnknownTickSizesSynthesis.tradePayoff α (y n))) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α π))",
+      "statement_sha256": "67ec4ce6d709a11a93edc14068faf54671ea692d405d322c145f07077335624d"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power",
+      "statement": "∀ (R : Finset ℝ), (∀ r ∈ R, 0 < r) → 2 ≤ R.card → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → ∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → ∀ (m : ℕ), 1 ≤ m → ∀ (s : ℕ → ℝ → ℝ), (∀ (n : ℕ), Measurable (s n)) → TendstoUniformlyOn s id Filter.atTop K → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → ∀ ε > 0, ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (π : MeasureTheory.Measure ℝ), MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π → |MartingalePowerUnknownTickSizesSynthesis.optAvgPower (MartingalePowerUnknownTickSizesSynthesis.tradePayoffs R m n α) ν (MeasureTheory.Measure.map (s n) π) - MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α π| < ε ∧ |MartingalePowerUnknownTickSizesSynthesis.optAvgPower (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R m n α) ν (MeasureTheory.Measure.map (s n) π) - MartingalePowerUnknownTickSizesSynthesis.brownianValue P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α π| < ε",
+      "statement_sha256": "25d587dc96fc998ee3eaa1a1a89c9735af622049d3b9cd5f669eb0368795ba56"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_loss",
+      "statement": "∀ (R : Finset ℝ), (∀ r ∈ R, 0 < r) → 2 ≤ R.card → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → ∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → K.Nonempty → ∀ (m : ℕ), 1 ≤ m → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → (∃ (π : MeasureTheory.Measure ℝ), MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π ∧ MartingalePowerUnknownTickSizesSynthesis.adaptationGap P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α π = MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K) ∧ (K.Subsingleton → MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K = 0) ∧ (K.Nontrivial → 0 < MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K) ∧ ∀ (s : ℕ → ℝ → ℝ), (∀ (n : ℕ), Measurable (s n)) → TendstoUniformlyOn s id Filter.atTop K → Filter.Tendsto (fun (n : ℕ) => MartingalePowerUnknownTickSizesSynthesis.minLoss (MartingalePowerUnknownTickSizesSynthesis.tradePayoffs R m n α) α ν (s n '' K)) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K)) ∧ Filter.Tendsto (fun (n : ℕ) => MartingalePowerUnknownTickSizesSynthesis.minLoss (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R m n α) α ν (s n '' K)) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K))",
+      "statement_sha256": "1d9788e6950059adf01ff50d8ba5660ce7bbaa0e474962d3eda04ae7286e03e8"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power",
+      "statement": "∀ (R : Finset ℝ), (∀ r ∈ R, 0 < r) → 2 ≤ R.card → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∃ (y : (m n : ℕ) → Fin n → MartingalePowerUnknownTickSizesSynthesis.Rec R m n → ℝ), (∀ (m n : ℕ), MartingalePowerUnknownTickSizesSynthesis.Adm α (y m n)) ∧ ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → ∀ (m n : ℕ → ℕ), Filter.Tendsto m Filter.atTop Filter.atTop → Filter.Tendsto n Filter.atTop Filter.atTop → Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.pairs (m i) (n i)) Filter.atTop Filter.atTop → (∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → TendstoUniformlyOn (fun (i : ℕ) (u : ℝ) => MartingalePowerUnknownTickSizesSynthesis.power (MartingalePowerUnknownTickSizesSynthesis.signal (m i) (n i) u) ν (MartingalePowerUnknownTickSizesSynthesis.tradePayoff α (y (m i) (n i)))) (fun (u : ℝ) => MartingalePowerUnknownTickSizesSynthesis.Phi (MartingalePowerUnknownTickSizesSynthesis.PhiInv α + MartingalePowerUnknownTickSizesSynthesis.ratio ν * u)) Filter.atTop K ∧ TendstoUniformlyOn (fun (i : ℕ) (u : ℝ) => MartingalePowerUnknownTickSizesSynthesis.optPower (MartingalePowerUnknownTickSizesSynthesis.tradePayoffs R (m i) (n i) α) (MartingalePowerUnknownTickSizesSynthesis.signal (m i) (n i) u) ν) (fun (u : ℝ) => MartingalePowerUnknownTickSizesSynthesis.Phi (MartingalePowerUnknownTickSizesSynthesis.PhiInv α + MartingalePowerUnknownTickSizesSynthesis.ratio ν * u)) Filter.atTop K ∧ TendstoUniformlyOn (fun (i : ℕ) (u : ℝ) => MartingalePowerUnknownTickSizesSynthesis.optPower (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R (m i) (n i) α) (MartingalePowerUnknownTickSizesSynthesis.signal (m i) (n i) u) ν) (fun (u : ℝ) => MartingalePowerUnknownTickSizesSynthesis.Phi (MartingalePowerUnknownTickSizesSynthesis.PhiInv α + MartingalePowerUnknownTickSizesSynthesis.ratio ν * u)) Filter.atTop K) ∧ ∀ (θ : ℕ → ℝ) (τ : ℝ), (∀ (i : ℕ), 0 < θ i ∧ θ i < 1) → 0 < τ → Filter.Tendsto (fun (i : ℕ) => θ i ^ 2 * √(MartingalePowerUnknownTickSizesSynthesis.pairs (m i) (n i))) Filter.atTop (nhds τ) → Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.power (θ i) ν (MartingalePowerUnknownTickSizesSynthesis.tradePayoff α (y (m i) (n i)))) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.Phi (MartingalePowerUnknownTickSizesSynthesis.PhiInv α + MartingalePowerUnknownTickSizesSynthesis.ratio ν * τ))) ∧ Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.optPower (MartingalePowerUnknownTickSizesSynthesis.tradePayoffs R (m i) (n i) α) (θ i) ν) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.Phi (MartingalePowerUnknownTickSizesSynthesis.PhiInv α + MartingalePowerUnknownTickSizesSynthesis.ratio ν * τ))) ∧ Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.optPower (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R (m i) (n i) α) (θ i) ν) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.Phi (MartingalePowerUnknownTickSizesSynthesis.PhiInv α + MartingalePowerUnknownTickSizesSynthesis.ratio ν * τ)))",
+      "statement_sha256": "f023f6541ce09df176f2a309f0a25a45114647764b801cabc8005ee10a4c910d"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.memory_threshold",
+      "statement": "∀ (R : Finset ℝ), (∀ r ∈ R, 0 < r) → 2 ≤ R.card → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → ∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → K.Nontrivial → (∀ (m n : ℕ → ℕ), (∀ (i : ℕ), 1 ≤ m i) → Filter.Tendsto n Filter.atTop Filter.atTop → Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.pairs (m i) (n i)) Filter.atTop Filter.atTop → (Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.minLoss (MartingalePowerUnknownTickSizesSynthesis.tradePayoffs R (m i) (n i) α) α ν K) Filter.atTop (nhds 0) ↔ Filter.Tendsto m Filter.atTop Filter.atTop) ∧ (Filter.Tendsto (fun (i : ℕ) => MartingalePowerUnknownTickSizesSynthesis.minLoss (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R (m i) (n i) α) α ν K) Filter.atTop (nhds 0) ↔ Filter.Tendsto m Filter.atTop Filter.atTop)) ∧ ∀ (m : ℕ), 1 ≤ m → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → 0 < MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K ∧ Filter.Tendsto (fun (n : ℕ) => MartingalePowerUnknownTickSizesSynthesis.minLoss (MartingalePowerUnknownTickSizesSynthesis.tradePayoffs R m n α) α ν K) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K)) ∧ Filter.Tendsto (fun (n : ℕ) => MartingalePowerUnknownTickSizesSynthesis.minLoss (MartingalePowerUnknownTickSizesSynthesis.randPayoffs R m n α) α ν K) Filter.atTop (nhds (MartingalePowerUnknownTickSizesSynthesis.brownianLoss P B A (MartingalePowerUnknownTickSizesSynthesis.ratio ν) α K))",
+      "statement_sha256": "108d450eefed8487b0685df2b996be988b2cbe2c97eb5030dea2bb2246578dea"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.mixture_gap_pos",
+      "statement": "∀ (ρ : ℝ), 0 < ρ ∧ ρ < 1 → ∀ (α : ℝ), 0 < α ∧ α < 1 → ∀ (m : ℕ), 1 ≤ m → ∀ (K : Set ℝ), IsCompact K → (∀ u ∈ K, 0 < u) → ∀ (π : MeasureTheory.Measure ℝ), MartingalePowerUnknownTickSizesSynthesis.IsStrengthLaw K π → (∀ (u : ℝ), π ≠ MeasureTheory.Measure.dirac u) → ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (B A : Fin (2 ^ m) → NNReal → Ω → ℝ), MartingalePowerUnknownTickSizesSynthesis.IsBrownianFamily (Sum.elim B A) P → 0 < MartingalePowerUnknownTickSizesSynthesis.adaptationGap P B A ρ α π",
+      "statement_sha256": "e7bc927ec8e7e576f33420e6956143de692c7e30c7fdc873b6cf3645b5d0a689"
+    },
+    {
+      "name": "MartingalePowerUnknownTickSizesSynthesis.ratio_mem_Ioo",
+      "statement": "∀ (R : Finset ℝ), (∀ r ∈ R, 0 < r) → 2 ≤ R.card → ∀ (ν : ↥R → ℝ), MartingalePowerUnknownTickSizesSynthesis.FullLaw ν → 0 < MartingalePowerUnknownTickSizesSynthesis.ratio ν ∧ MartingalePowerUnknownTickSizesSynthesis.ratio ν < 1",
+      "statement_sha256": "cddf27ed749f457ed0d5a79769fd51c1ba1db8be426da6364d7db0a9405b98b5"
+    }
+  ]
+}

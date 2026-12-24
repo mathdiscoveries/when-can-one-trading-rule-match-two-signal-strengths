@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A sharp memory threshold for adapting to unknown signal strength in predictable returns"
+  description: "Prices move by a sign times an independent random size, whose law gives positive probability to each of finitely many, at least two, known positive sizes. Initial signs, and hidden signs of m-sign words, are independent and fair. Each later sign is its preceding word's hidden sign times fresh mean-θ noise. Strength is u=θ²√h, h=n(n-1)/(2·2^m), horizon n. A trading rule starts from capital α in (0,1), never goes into debt, and succeeds if it ends with at least 1. Let K be a compact set of at least two positive strengths, and let n and h tend to infinity with m ≥ 1. One rule can match the best level-α test at every strength in K, with vanishing loss, exactly when m tends to infinity. The same holds for one randomized test. At each fixed m the smallest worst-case loss converges to the strictly positive value of a Brownian optimization. Lean proves all 8 compared theorems, with 0 sorry in the proved library and solution. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.PR", "math.ST", "q-fin.MF"]
+  msc2020: ["60F17", "62F03", "60H05", "91G80"]
+
+sources:
+  - title: "A sharp memory threshold for adapting to unknown signal strength in predictable returns"
+    authors: ["Tyler B. Hughes"]
+    id: "https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths"
+    type: paper
+    location: "https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion write-up. It states and proves the compared statements of this package. The Lean proof follows another route in several places. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Gaussian-efficient testing by betting on the mean of bounded data"
+    authors: ["Diego Martinez-Taboada", "Aaditya Ramdas"]
+    id: "https://arxiv.org/abs/2608.21694"
+    type: paper
+    location: "arXiv:2608.21694"
+    relationship: background
+    author_endorsement: n/a
+    note: "Betting tests for the mean of bounded data, with a stake that follows a limiting Gaussian experiment. It has no pattern length and no comparison of two signal strengths."
+  - title: "Outperformance Portfolio Optimization via the Equivalence of Pure and Randomized Hypothesis Testing"
+    authors: ["Tim Leung", "Qingshuo Song", "Jie Yang"]
+    id: "https://arxiv.org/abs/1109.5316"
+    type: paper
+    location: "arXiv:1109.5316"
+    relationship: background
+    author_endorsement: n/a
+    note: "Links the probability of beating a benchmark by trading to randomized testing, with a dual formula, under one real-world law."
+  - title: "Multistep Bayesian strategy in coin-tossing games and its application to asset trading games in continuous time"
+    authors: ["Kei Takeuchi", "Masayuki Kumon", "Akimichi Takemura"]
+    id: "https://arxiv.org/abs/0802.4311"
+    type: paper
+    location: "Stochastic Analysis and Applications 28 (2010), 842-861"
+    relationship: background
+    author_endorsement: n/a
+    note: "Betting strategies that use the last k outcomes. The criterion is the growth rate of capital. Here it is power at a fixed level."
+  - title: "Asymptotic pricing in large financial markets"
+    authors: ["Michał Barski"]
+    id: "https://arxiv.org/abs/1512.06582"
+    type: paper
+    location: "Mathematical Methods of Operations Research 66 (2007), 1-20"
+    relationship: background
+    author_endorsement: n/a
+    note: "Quantile prices along a given sequence of markets. Signal strength and memory do not occur."
+  - title: "Distribution of the number of words with a prescribed frequency and tests of randomness"
+    authors: ["Andrew L. Rukhin"]
+    id: "https://doi.org/10.1239/aap/1037990953"
+    type: paper
+    location: "Advances in Applied Probability 34 (2002)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Optimal linear tests of randomness based on word counts. Only the abstract was read."
+  - title: "On the optimality of coin-betting for mean estimation"
+    authors: ["Eugenio Clerico"]
+    id: "https://arxiv.org/abs/2412.02640"
+    type: paper
+    location: "arXiv:2412.02640"
+    relationship: background
+    author_endorsement: n/a
+    note: "Describes all admissible e-variables and e-processes for the mean of a bounded variable. It does not treat the power at two strengths."
+  - title: "Sharp adaptive nonparametric testing for Sobolev ellipsoids"
+    authors: ["Pengsheng Ji", "Michael Nussbaum"]
+    id: "https://arxiv.org/abs/1210.8162"
+    type: paper
+    location: "arXiv:1210.8162"
+    relationship: background
+    author_endorsement: n/a
+    note: "Uses the fact that the best tests against two Gaussian alternatives can differ. The adaptation there is to the size of an ellipsoid."
+  - title: "Adaptive detection of high-dimensional signal"
+    authors: ["Yuri I. Ingster"]
+    id: "https://doi.org/10.20347/wias.preprint.514"
+    type: paper
+    location: "WIAS Preprint 514 (1999)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Adaptive detection of a Gaussian vector of growing dimension. It is related to the direction in which the memory tends to infinity. Only the abstract was read."
+  - title: "Reaching goals by a deadline: digital options and continuous-time active portfolio management"
+    authors: ["Sid Browne"]
+    id: "https://doi.org/10.1239/aap/1029955147"
+    type: paper
+    location: "Advances in Applied Probability 31 (1999)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Maximizes the probability of reaching a goal by a deadline. For one stock with constant coefficients the best policy does not depend on the drift. Only the abstract was read."
+  - title: "Numerical Analysis of Test Optimality"
+    authors: ["Philipp Ketz", "Adam McCloskey", "Jan Scherer"]
+    id: "https://arxiv.org/abs/2512.19843"
+    type: paper
+    location: "arXiv:2512.19843"
+    relationship: background
+    author_endorsement: n/a
+    note: "A numerical method that checks whether a given test is close to a power envelope."
+  - title: "On the power of tests of multidimensional discrete uniformity used for statistical analysis of random number generators"
+    authors: ["Valeriy A. Voloshko", "Anton I. Trubey"]
+    id: "https://doi.org/10.33581/2520-6508-2022-1-26-37"
+    type: paper
+    location: "Journal of the Belarusian State University. Mathematics and Informatics 2022, no. 1, 26-37 (in Russian)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Asymptotic power of two given tests against Markov chains of a fixed order. Only the abstract was read."
+  - title: "Adaptive detection of a signal of growing dimension. I"
+    authors: ["Yu. I. Ingster"]
+    id: "https://openalex.org/W7248654848"
+    type: paper
+    location: "Mathematical Methods of Statistics 10 (2001), 395-421"
+    relationship: background
+    author_endorsement: n/a
+    note: "By its title it is related to the direction in which the memory tends to infinity. The text was not read."
+  - title: "Adaptive detection of a signal of growing dimension. II"
+    authors: ["Yu. I. Ingster"]
+    id: "https://openalex.org/W7248471011"
+    type: paper
+    location: "Mathematical Methods of Statistics 11 (2002), 37-68"
+    relationship: background
+    author_endorsement: n/a
+    note: "By its title it is related to the direction in which the memory tends to infinity. The text was not read."
+
+  - title: "Formalization of Brownian motion in Lean"
+    authors: ["Rémy Degenne", "David Ledvinka", "Etienne Marion", "Peter Pfaffelhuber"]
+    id: "https://arxiv.org/abs/2511.20118"
+    type: paper
+    location: "arXiv:2511.20118"
+    relationship: background
+    author_endorsement: n/a
+    note: "Independent construction of Brownian motion in Lean, cited for comparison."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "MartingalePowerUnknownTickSizesSynthesis"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "MartingalePowerUnknownTickSizesSynthesis/Verify.lean"
+  sanity_file: "MartingalePowerUnknownTickSizesSynthesis/Sanity.lean"
+
+related_formalizations:
+  - title: "Formalization of Brownian motion in Lean"
+    id: "https://github.com/RemyDegenne/brownian-motion"
+    relationship: independent
+    note: "A Lean 4 project by Rémy Degenne, David Ledvinka, Etienne Marion and Peter Pfaffelhuber (arXiv:2511.20118) that constructs Brownian motion by the Kolmogorov extension theorem and is working on stochastic integrals. The present package builds Brownian motion in another way, from an isonormal Gaussian map. No code is shared."
+
+status:
+  scope: "All 8 compared theorems are proved under their stated hypotheses. No cited result is assumed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Lean 4 with Mathlib. MartingalePowerUnknownTickSizesSynthesis/Verify.lean prints the axioms of the library declarations."
+      prompting_notes: "AI systems wrote the statements, the definitions, the tests and the proofs."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the workflow. AI systems handled mathematical discovery, the written proof and the Lean 4 formalization. An AI system did the Lean 4 formalization. The models used for the discovery are not recorded in this package. The Lean 4 kernel checks the library, and Verify.lean prints the axioms. Challenge.lean holds the statements with placeholders in place of the proofs. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None in the claims. Stochastic integrals are written as mean-square limits of elementary integrals, because Mathlib has no stochastic integral. The filtration is the natural one without added null sets, which gives the same integrals up to null sets."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "MartingalePowerUnknownTickSizesSynthesis"
+  theorems:
+    - name: "ratio_mem_Ioo"
+      informal: "Let `R` be a finite set of at least two magnitudes, all positive, and let `ν` be a probability law on `R` that gives every magnitude positive probability. Then `ρ = μ / √v` satisfies `0 < ρ < 1`."
+    - name: "memory_threshold"
+      informal: "Let `R` be a finite set of at least two magnitudes, all positive, let `0 < α < 1`, let `ν` be a full-support law on `R`, and let `K` be a compact set of positive strengths with at least two points. First, take any memories `m ≥ 1` and horizons `n` with `n → ∞` and `h → ∞`. Then `d_trade(K) → 0` if and only if `m → ∞`, and `d_rand(K) → 0` if and only if `m → ∞`. Second, for each fixed `m ≥ 1`, as `n → ∞`, both `d_trade(K)` and `d_rand(K)` converge to `Δ(K)`, and `Δ(K) > 0`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space."
+    - name: "growing_memory_power"
+      informal: "Let `R` be a finite set of at least two magnitudes, all positive, and let `0 < α < 1`. There is one family of admissible stakes, depending on `R`, `α`, `m` and `n` only, with the following property for every full-support law `ν` on `R` and all sequences with `m → ∞`, `n → ∞` and `h → ∞`. Its power, `β_trade(u)` and `β_rand(u)` all converge to `Φ(Φ⁻¹(α) + ρ u)`, uniformly over `u` in each compact set of positive strengths. They converge to `Φ(Φ⁻¹(α) + ρ τ)` along all noise means `0 < θ < 1` with `θ² √h → τ`, for `0 < τ < ∞`."
+    - name: "brownian_optimizer_and_duality"
+      informal: "Let `0 < ρ < 1`, `0 < α < 1` and `m ≥ 1`, and let `π` be a Borel probability on a compact set of positive strengths. The maximum `V(π)` is attained. The optimizer is unique up to null sets and takes only the values `0` and `1`, almost surely. Moreover `V(π)` is the infimum of `q α + E (L_π(Z₁) - q - ∫₀¹ g_t · dA_t)₊` over real `q` and square-integrable `g` that are predictable for the joint filtration of `B` and `A`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space."
+    - name: "fixed_memory_average_power"
+      informal: "Let `R` be a finite set of at least two magnitudes, all positive, let `0 < α < 1`, let `ν` be a full-support law on `R`, let `m ≥ 1` be fixed, and let `K` be a compact set of positive strengths. Let `s_n` be Borel maps that converge to the identity uniformly on `K`, for example `s_n(u) = u`. As `n → ∞`, the largest power averaged over the strengths `s_n(u)`, `u ∼ π`, converges to `V(π)`, for trading payoffs and for randomized decisions. The convergence is uniform over all Borel probabilities `π` on `K`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space."
+    - name: "fixed_memory_loss"
+      informal: "Let `R` be a finite set of at least two magnitudes, all positive, let `0 < α < 1`, let `ν` be a full-support law on `R`, let `m ≥ 1` be fixed, and let `K` be a nonempty compact set of positive strengths. The largest gap `Δ(K)` is attained by a Borel probability on `K`. It is zero if `K` is one point and strictly positive if `K` has at least two points. As `n → ∞`, `d_trade(K)` and `d_rand(K)` converge to `Δ(K)`. This also holds if every strength `u` in `K` is replaced by `s_n(u)`, for Borel maps `s_n` that converge to the identity uniformly on `K`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space."
+    - name: "mixture_gap_pos"
+      informal: "Let `0 < ρ < 1`, `0 < α < 1` and `m ≥ 1`, and let `π` be a Borel probability on a compact set of positive strengths that is not a point mass. Then `∫ V(u) dπ(u) - V(π) > 0`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space."
+    - name: "fixed_memory_attainment"
+      informal: "Let `R` be a finite set of at least two magnitudes, all positive, let `0 < α < 1` and `m ≥ 1`, and let `K` be a nonempty compact set of positive strengths. First, there is one family of admissible stakes, depending on `R`, `α`, `m`, `n` and `K` only, whose worst loss over `K` converges to `Δ(K)` as `n → ∞`, for every full-support law `ν` on `R`. Second, for every Borel probability `π` on `K` there is one family of admissible stakes, depending on `R`, `α`, `m`, `n` and `π` only, whose average power converges to `V(π)` as `n → ∞`, for every full-support law `ν` on `R`. The same families work if every strength `u` in `K` is replaced by `s_n(u)`, for all Borel maps `s_n` that converge to the identity uniformly on `K`. Here `B` and `A` are any independent standard `2^m`-dimensional Brownian motions on any probability space."

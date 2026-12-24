@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MartingalePowerUnknownTickSizesSynthesis.ratio_mem_Ioo",
+    "MartingalePowerUnknownTickSizesSynthesis.memory_threshold",
+    "MartingalePowerUnknownTickSizesSynthesis.growing_memory_power",
+    "MartingalePowerUnknownTickSizesSynthesis.brownian_optimizer_and_duality",
+    "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_average_power",
+    "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_loss",
+    "MartingalePowerUnknownTickSizesSynthesis.mixture_gap_pos",
+    "MartingalePowerUnknownTickSizesSynthesis.fixed_memory_attainment"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

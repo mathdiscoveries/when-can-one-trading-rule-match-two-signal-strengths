@@ -1,0 +1,105 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "A sharp memory threshold for adapting to unknown signal strength in predictable returns",
+  "description": "Prices move by a sign times an independent random size, whose law gives positive probability to each of finitely many, at least two, known positive sizes. Initial signs, and hidden signs of m-sign words, are independent and fair. Each later sign is its preceding word's hidden sign times fresh mean-θ noise. Strength is u=θ²√h, h=n(n-1)/(2·2^m), horizon n. A trading rule starts from capital α in (0,1), never goes into debt, and succeeds if it ends with at least 1. Let K be a compact set of at least two positive strengths, and let n and h tend to infinity with m ≥ 1. One rule can match the best level-α test at every strength in K, with vanishing loss, exactly when m tends to infinity. The same holds for one randomized test. At each fixed m the smallest worst-case loss converges to the strictly positive value of a Brownian optimization. Lean proves all 8 compared theorems, with 0 sorry in the proved library and solution. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "testing by betting",
+    "martingales",
+    "predictable returns",
+    "adaptive testing",
+    "Brownian motion",
+    "stochastic integral",
+    "math.PR",
+    "math.ST",
+    "q-fin.MF",
+    "MSC 2020: 60F17",
+    "MSC 2020: 62F03",
+    "MSC 2020: 60H05",
+    "MSC 2020: 91G80"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2608.21694",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1109.5316",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:0802.4311",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1512.06582",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1239/aap/1037990953",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2412.02640",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1210.8162",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.20347/wias.preprint.514",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1239/aap/1029955147",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2512.19843",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.33581/2520-6508-2022-1-26-37",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://openalex.org/W7248654848",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://openalex.org/W7248471011",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}
