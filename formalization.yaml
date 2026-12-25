@@ -17,12 +17,12 @@ classification:
 sources:
   - title: "A sharp memory threshold for adapting to unknown signal strength in predictable returns"
     authors: ["Tyler B. Hughes"]
-    id: "https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths"
+    id: "https://doi.org/10.5281/zenodo.25626928"
     type: paper
-    location: "https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths"
+    location: "https://doi.org/10.5281/zenodo.25626928"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion write-up. It states and proves the compared statements of this package. The Lean proof follows another route in several places. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion write-up. It states and proves the compared statements of this package. The Lean proof follows another route in several places. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths."
   - title: "Gaussian-efficient testing by betting on the mean of bounded data"
     authors: ["Diego Martinez-Taboada", "Aaditya Ramdas"]
     id: "https://arxiv.org/abs/2608.21694"
