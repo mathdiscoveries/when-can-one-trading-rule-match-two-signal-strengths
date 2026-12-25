@@ -11,6 +11,14 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "363ed6ade831387e1ebc7a3c2f144a52f694e8309f6430860dc535a35d9e76f8",
+      "source_lines": 10,
+      "reader_sha256": "92936dec42dd3378581f3c6bc44d822ff76bdbc6c609009ba6698cccc13a362c",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "MartingalePowerUnknownTickSizesSynthesis/fidelity-packet-record.json",
       "source_sha256": "c6cad03837f88c634c41600445e040fc286ae1c5098865791c5967ec224777d3",
       "source_lines": 225,
