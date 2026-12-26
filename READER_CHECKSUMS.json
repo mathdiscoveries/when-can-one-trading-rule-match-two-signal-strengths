@@ -62,7 +62,7 @@
       "path": "sources/litsearch.md",
       "source_sha256": "38cfac69b20c2724cdbb96aca69e796d01c689cfd4f1260197fa8c9274821046",
       "source_lines": 159,
-      "reader_sha256": "76c7d4b18865d47b635c1049e033c0cf2a32802f0d41bbb2af02ada35a5dc014",
+      "reader_sha256": "cc699c80a2d5d84a0105926d5465ff653dc75524b00360bbd66eefc84ffd0d91",
       "reader_lines": 161,
       "summary": "standalone reader metadata export"
     }

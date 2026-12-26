@@ -3,7 +3,7 @@
 > This package omits the external scripts described here.
 
 Claim: A sharp memory threshold for adapting to unknown signal strength in predictable returns
-Pod: martingale-power-with-unknown-tick-sizes-synthesis; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Restatements
