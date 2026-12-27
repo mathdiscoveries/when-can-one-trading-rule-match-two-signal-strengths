@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "visits-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visits-16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs-16",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {}
+}
