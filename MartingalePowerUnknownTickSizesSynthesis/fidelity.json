@@ -165,7 +165,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Tick t starts at position m+t. Values beyond the record are unused by valid words."
+      "notes": "Positions k < m read ω.1, position m+t (0 ≤ t < n) reads tick t's Boolean entry from ω.2, and positions k ≥ m+n return true."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.word",
@@ -231,7 +231,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The sum through k includes just the first k predictable bets, starting at α."
+      "notes": "Starting at α, sums y t ω * tick ω t over 0 ≤ t < min(k, n); y is an arbitrary function of t and ω, with no predictability hypothesis."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.Adm",
@@ -308,7 +308,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The finite sum is the rejection probability under the hidden-table mixture at valid strengths."
+      "notes": "The finite sum leaves θ, ν, and f unrestricted; it is the rejection probability of f under alt θ ν when alt θ ν is a probability law and f takes values in [0, 1]."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.optPower",
@@ -352,7 +352,7 @@
         "theorem"
       ],
       "fidelity": "exact",
-      "notes": "The ordinary mixture integral uses a carried probability, with pushforward for moved strengths."
+      "notes": "Bochner integral of u ↦ power (signal m n u) ν f against an arbitrary measure π on ℝ, with no probability, support, or integrability hypothesis."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.optAvgPower",
@@ -429,7 +429,7 @@
         "theorem"
       ],
       "fidelity": "exact",
-      "notes": "The combined family has independent standard coordinates as processes. Only times through one enter. Independent continuation beyond one preserves their law on the interval."
+      "notes": "An ι-indexed family W on all of ℝ≥0: every W i t is measurable, each W i satisfies IsBrownianReal under P, and the coordinate processes on ℝ≥0 are mutually independent under P."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.IsPastMeasurable",
@@ -440,7 +440,7 @@
         "theorem"
       ],
       "fidelity": "exact",
-      "notes": "The join includes both blocks at all times through s. Brownian augmentation gives the same bounded coefficients up to null sets."
+      "notes": "G is measurable for the unaugmented join of pullback σ-algebras of W i r over all i ∈ ι and 0 ≤ r ≤ s, for an arbitrary family W."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.elementaryIntegrals",
@@ -462,7 +462,7 @@
         "theorem"
       ],
       "fidelity": "exact",
-      "notes": "Mean-square closure with explicit L² membership gives the terminal range by predictable step density and the Itô isometry."
+      "notes": "Requires F ∈ L²(P) and, for every ε > 0, some I ∈ elementaryIntegrals W M with Bochner integral ∫ (F − I)² dP < ε; P, W, and M are arbitrary."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.IsBrownianPayoff",
@@ -484,7 +484,7 @@
         "theorem"
       ],
       "fidelity": "exact",
-      "notes": "The product of D hyperbolic cosines uses a² = u√(2/D) and exponential normalization exp(−Da²/2)."
+      "notes": "Product of D hyperbolic cosines cosh(a z_i) with factor exp(−Da²/2) for a = √(u√(2/D)); thus a² = u√(2/D) for u ≥ 0 (with 2/0 = 0 at D = 0), and a = 0 for u < 0."
     },
     {
       "decl": "MartingalePowerUnknownTickSizesSynthesis.likMix",

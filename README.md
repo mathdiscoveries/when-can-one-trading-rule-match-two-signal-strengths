@@ -138,6 +138,15 @@ at fixed memory concern a fixed dimension. Browne maximizes the probability of r
 Leung, Song and Yang relate this problem to randomized testing. In both, the law under which success is measured is
 known. Takeuchi, Kumon and Takemura bet on patterns of the last outcomes and measure the growth of capital.
 
+The search log `sources/litsearch.md`, under "Not searched", names Ingster and Suslina together for "Adaptive
+detection of a signal of growing dimension" I and II (2001, 2002) and for their 2003 Springer monograph. The two
+articles are by Yu. I. Ingster alone, as zbMATH Open lists them. The monograph, *Nonparametric Goodness-of-Fit Testing
+Under Gaussian Models*, is by Yu. I. Ingster and Irina A. Suslina. None of the three texts was read.
+
+The written proof `sources/proof.md` is kept as it was checked. The paper corrects two of its sentences. In its
+Section 3, the variables in "expectations against bounded variables" must be uniformly bounded. In its Section 6, "any
+strictly earlier deterministic time" must leave out time zero.
+
 ## Verification
 
 ```sh
@@ -148,4 +157,4 @@ lake env lean MartingalePowerUnknownTickSizesSynthesis/Verify.lean
 
 Companion page: https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.

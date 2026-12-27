@@ -6718,5 +6718,6 @@
     "positive_tests": 41,
     "negative_tests": 39,
     "errors": []
-  }
+  },
+  "print_axioms_statements": 1069
 }
