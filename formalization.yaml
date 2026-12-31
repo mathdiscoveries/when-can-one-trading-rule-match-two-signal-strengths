@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A sharp memory threshold for adapting to unknown signal strength in predictable returns"
+  name: "When can one trading rule match two signal strengths?"
   description: "Prices move by a sign times an independent random size, whose law gives positive probability to each of finitely many, at least two, known positive sizes. Initial signs, and hidden signs of m-sign words, are independent and fair. Each later sign is its preceding word's hidden sign times fresh mean-θ noise. Strength is u=θ²√h, h=n(n-1)/(2·2^m), horizon n. A trading rule starts from capital α in (0,1), never goes into debt, and succeeds if it ends with at least 1. Let K be a compact set of at least two positive strengths, and let n and h tend to infinity with m ≥ 1. One rule can match the best level-α test at every strength in K, with vanishing loss, exactly when m tends to infinity. The same holds for one randomized test. At each fixed m the smallest worst-case loss converges to the strictly positive value of a Brownian optimization. Lean proves all 8 compared theorems, with 0 sorry in the proved library and solution. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/when-can-one-trading-rule-match-two-signal-strengths"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["60F17", "62F03", "60H05", "91G80"]
 
 sources:
-  - title: "A sharp memory threshold for adapting to unknown signal strength in predictable returns"
+  - title: "When can one trading rule match two signal strengths?"
     authors: ["Tyler B. Hughes"]
     id: "https://doi.org/10.5281/zenodo.25626928"
     type: paper

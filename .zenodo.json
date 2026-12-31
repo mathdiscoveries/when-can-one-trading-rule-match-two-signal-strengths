@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "A sharp memory threshold for adapting to unknown signal strength in predictable returns",
+  "title": "When can one trading rule match two signal strengths?",
   "description": "Prices move by a sign times an independent random size, whose law gives positive probability to each of finitely many, at least two, known positive sizes. Initial signs, and hidden signs of m-sign words, are independent and fair. Each later sign is its preceding word's hidden sign times fresh mean-θ noise. Strength is u=θ²√h, h=n(n-1)/(2·2^m), horizon n. A trading rule starts from capital α in (0,1), never goes into debt, and succeeds if it ends with at least 1. Let K be a compact set of at least two positive strengths, and let n and h tend to infinity with m ≥ 1. One rule can match the best level-α test at every strength in K, with vanishing loss, exactly when m tends to infinity. The same holds for one randomized test. At each fixed m the smallest worst-case loss converges to the strictly positive value of a Brownian optimization. Lean proves all 8 compared theorems, with 0 sorry in the proved library and solution. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -114,6 +114,21 @@
       "identifier": "https://doi.org/10.1007/s007800050062",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1408.4848",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.03155",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2511.20118",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
